@@ -1,0 +1,1 @@
+"""OpenCV heads-up display."""

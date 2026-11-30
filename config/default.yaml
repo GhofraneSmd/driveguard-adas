@@ -1,0 +1,44 @@
+# DriveGuard configuration. Every key is optional - missing keys use built-in defaults.
+# Run with:  driveguard -c config/default.yaml run
+
+camera:
+  source: 0          # webcam index or path to a video file
+  width: 1280
+  height: 720
+  mirror: true
+
+calibration:
+  duration_s: 5.0          # open-eye seconds used to learn the driver's baseline
+  eye_closed_ratio: 0.70   # eyes "closed" when EAR < baseline * ratio
+
+fatigue:
+  perclos_window_s: 60
+  microsleep_s: 1.0
+  critical_closure_s: 2.0
+  yawn_mar_threshold: 0.60
+  yawn_min_s: 1.2
+  nod_pitch_deg: 20
+  distraction_yaw_deg: 35
+  # alert level thresholds on the 0-100 fatigue score (enter / exit = hysteresis)
+  warning_enter: 30
+  warning_exit: 20
+  drowsy_enter: 55
+  drowsy_exit: 45
+  critical_enter: 80
+  critical_exit: 65
+  recovery_hold_s: 4.0
+
+acc:
+  set_speed_kmh: 110
+  time_gap_s: 1.8
+  drowsy_speed_cap_kmh: 80
+  drowsy_time_gap_s: 2.5
+  mrm_grace_s: 3.0         # seconds in CRITICAL without a response before auto-stop
+  comfort_decel: 2.0
+
+alerts:
+  audio: true
+
+telemetry:
+  enabled: false
+  directory: logs
